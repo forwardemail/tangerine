@@ -555,7 +555,7 @@ We have written extensive benchmarks to show that :tangerine: Tangerine is as fa
 
 #### Latest Automated Benchmark Results
 
-**Last Updated:** 2026-12-20
+**Last Updated:** 2026-12-21
 
 | Node Version        | Platform | Arch | Timestamp    |
 | ------------------- | -------- | ---- | ------------ |
@@ -628,7 +628,7 @@ We have written extensive benchmarks to show that :tangerine: Tangerine is as fa
 | v27.0.0-alpha.0.1.1 | linux    | x64  | Nov 23, 2026 |
 | v27.0.0-alpha.0.2.0 | linux    | x64  | Nov 26, 2026 |
 | v27.0.0-alpha.0.3.0 | linux    | x64  | Dec 16, 2026 |
-| v27.0.0-alpha.0.4.0 | linux    | x64  | Dec 19, 2026 |
+| v27.0.0-alpha.0.4.0 | linux    | x64  | Dec 21, 2026 |
 
 <details>
 <summary>Click to expand detailed benchmark results</summary>
@@ -3688,25 +3688,43 @@ Fastest without caching is: resolver.reverse without caching
 
 ```text
 Started: lookup
-tangerine.lookup POST with caching using Cloudflare x 385,566 ops/sec ±2.08% (83 runs sampled)
-tangerine.lookup POST without caching using Cloudflare x 265 ops/sec ±1.82% (81 runs sampled)
-tangerine.lookup GET with caching using Cloudflare x 369,017 ops/sec ±2.41% (89 runs sampled)
-tangerine.lookup GET without caching using Cloudflare x 305 ops/sec ±2.12% (80 runs sampled)
-dns.promises.lookup with caching using Cloudflare x 12,648,181 ops/sec ±2.60% (82 runs sampled)
-dns.promises.lookup without caching using Cloudflare x 2,260 ops/sec ±0.43% (88 runs sampled)
+tangerine.lookup POST with caching using Cloudflare x 655,414 ops/sec ±2.09% (89 runs sampled)
+tangerine.lookup POST without caching using Cloudflare x 123 ops/sec ±12.72% (90 runs sampled)
+tangerine.lookup GET with caching using Cloudflare x 659,114 ops/sec ±0.39% (90 runs sampled)
+tangerine.lookup GET without caching using Cloudflare x 135 ops/sec ±0.66% (83 runs sampled)
+dns.promises.lookup with caching using Cloudflare x 1,312 ops/sec ±195.99% (86 runs sampled)
+dns.promises.lookup without caching using Cloudflare x 4,765 ops/sec ±1.01% (87 runs sampled)
 Fastest without caching is: dns.promises.lookup without caching using Cloudflare
 ```
 
 **resolve:**
 
 ```text
-spawnSync /bin/sh ETIMEDOUT
+Started: resolve
+tangerine.resolve POST with caching using Cloudflare x 2,334,460 ops/sec ±1.72% (87 runs sampled)
+tangerine.resolve POST without caching using Cloudflare x 135 ops/sec ±0.59% (83 runs sampled)
+tangerine.resolve GET with caching using Cloudflare x 2,328,253 ops/sec ±1.38% (88 runs sampled)
+tangerine.resolve GET without caching using Cloudflare x 139 ops/sec ±0.86% (83 runs sampled)
+tangerine.resolve POST with caching using Google x 1,738 ops/sec ±195.85% (88 runs sampled)
+tangerine.resolve POST without caching using Google x 86.09 ops/sec ±4.46% (84 runs sampled)
+tangerine.resolve GET with caching using Google x 2,260,834 ops/sec ±2.09% (90 runs sampled)
+tangerine.resolve GET without caching using Google x 74.24 ops/sec ±6.62% (91 runs sampled)
+resolver.resolve with caching using Cloudflare x 19,080,968 ops/sec ±2.47% (88 runs sampled)
+resolver.resolve without caching using Cloudflare x 93.88 ops/sec ±2.78% (66 runs sampled)
+Fastest without caching is: tangerine.resolve GET without caching using Cloudflare
 ```
 
 **reverse:**
 
 ```text
-spawnSync /bin/sh ETIMEDOUT
+Started: reverse
+tangerine.reverse GET with caching x 1,546 ops/sec ±195.56% (91 runs sampled)
+tangerine.reverse GET without caching x 137 ops/sec ±0.56% (87 runs sampled)
+resolver.reverse with caching x 19,695,449 ops/sec ±0.66% (88 runs sampled)
+resolver.reverse without caching x 94.11 ops/sec ±2.83% (70 runs sampled)
+dns.promises.reverse with caching x 19,192,083 ops/sec ±1.51% (89 runs sampled)
+dns.promises.reverse without caching x 92.23 ops/sec ±3.24% (65 runs sampled)
+Fastest without caching is: tangerine.reverse GET without caching
 ```
 
 </details>
