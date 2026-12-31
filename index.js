@@ -30,13 +30,6 @@ import('dohdec').then((obj) => {
   dohdec = obj;
 });
 
-// dynamically import private-ip
-let isPrivateIP;
-// eslint-disable-next-line unicorn/prefer-top-level-await
-import('private-ip').then((obj) => {
-  isPrivateIP = obj.default;
-});
-
 const HOSTFILE = hostile
   .get(true)
   .map((s) => (Array.isArray(s) ? s.join(' ') : s))
@@ -991,9 +984,6 @@ class Tangerine extends dns.promises.Resolver {
       if (!ip) delete err.hostname;
       throw err;
     }
-
-    // edge case where localhost IP returns matches
-    if (!isPrivateIP) await pWaitFor(() => Boolean(isPrivateIP));
 
     const answers = new Set();
     let match = false;
